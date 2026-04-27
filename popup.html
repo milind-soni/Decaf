@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Decaf</title>
+<style>
+  /* Matches the on-page chat panel — espresso background, cream text,
+     caramel accent. The popup is the user's first impression so it has
+     to feel like the same thing they see on the page. */
+  body {
+    margin: 0;
+    padding: 18px;
+    width: 320px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color: #f0e5d4;
+    background: #1b1410;
+  }
+  h1 {
+    margin: 0 0 4px 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #f0e5d4;
+  }
+  .icon { width: 22px; height: 22px; }
+  .subtitle {
+    font-size: 12px;
+    color: #b8a28a;
+    margin: 0 0 14px 0;
+    letter-spacing: 0.005em;
+  }
+  p.help {
+    font-size: 12.5px;
+    color: #b8a28a;
+    line-height: 1.55;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.002em;
+  }
+  .status-card {
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    border: 1px solid transparent;
+  }
+  .status-ok {
+    background: rgba(156, 201, 160, 0.12);
+    border-color: rgba(156, 201, 160, 0.4);
+    color: #c0e0c1;
+  }
+  .status-pending {
+    background: rgba(212, 144, 107, 0.12);
+    border-color: rgba(212, 144, 107, 0.4);
+    color: #f0c8a8;
+  }
+  .status-bad {
+    background: rgba(220, 120, 120, 0.12);
+    border-color: rgba(220, 120, 120, 0.4);
+    color: #f0b8b8;
+  }
+  .progress-bar {
+    margin-top: 10px;
+    height: 6px;
+    background: rgba(212, 144, 107, 0.15);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #d4906b, #b87752);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+  .setup-button {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, #d4906b, #b87752);
+    color: #1b1410;
+    font-weight: 600;
+    font-size: 13px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    box-shadow: 0 4px 14px rgba(184, 119, 82, 0.3);
+    letter-spacing: 0.005em;
+    font-family: inherit;
+  }
+  .setup-button:hover { transform: translateY(-1px); }
+  .setup-button:active { transform: translateY(0); }
+  .setup-button:disabled { opacity: 0.6; cursor: default; transform: none; }
+  details.troubleshoot {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: #7a6957;
+  }
+  details.troubleshoot summary {
+    cursor: pointer;
+    color: #b8a28a;
+    padding: 4px 0;
+    user-select: none;
+  }
+  details.troubleshoot summary:hover { color: #d4906b; }
+  details.troubleshoot ul {
+    margin: 6px 0 0 0;
+    padding: 0 0 0 16px;
+    line-height: 1.55;
+  }
+  details.troubleshoot li { margin-bottom: 4px; color: #b8a28a; }
+  details.troubleshoot strong { color: #f0e5d4; font-weight: 600; }
+  details.troubleshoot a { color: #d4906b; text-decoration: none; }
+  details.troubleshoot a:hover { text-decoration: underline; }
+  .footer {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #7a6957;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .footer strong {
+    color: #b8a28a;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <h1>
+    <svg class="icon" viewBox="0 0 24 24" fill="none">
+      <path d="M5 9 H17 V14 A4 4 0 0 1 13 18 H9 A4 4 0 0 1 5 14 Z"
+            stroke="#d4906b" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M17 11 H19 A2 2 0 0 1 21 13 V14 A2 2 0 0 1 19 16 H17"
+            stroke="#d4906b" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 4 V7" stroke="#d4906b" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M11 4 V7" stroke="#d4906b" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M14 4 V7" stroke="#d4906b" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    Decaf
+  </h1>
+  <p class="subtitle">Take the boil out of comment threads.</p>
+  <p class="help">Open any page with comments. Click the floating Decaf badge. Tell it how you'd like the page rewritten — Decaf streams the rewrite into each block, on-device, in real time.</p>
+
+  <div id="status-card" class="status-card status-pending">Checking on-device model…</div>
+  <div id="download-progress" class="progress-bar" style="display: none;">
+    <div id="download-progress-fill" class="progress-bar-fill"></div>
+  </div>
+  <button id="setup-button" class="setup-button" style="display: none;">Set up Decaf</button>
+
+  <details class="troubleshoot" id="troubleshoot" style="display: none;">
+    <summary>Trouble setting up?</summary>
+    <ul>
+      <li>Decaf needs <strong>Chrome 138 or later</strong>.</li>
+      <li>Visit <strong>chrome://on-device-internals</strong> to see model status.</li>
+      <li>You need <strong>~22 GB free disk</strong>, <strong>4 GB VRAM</strong>, and <strong>16 GB RAM</strong> for Gemini Nano.</li>
+      <li>If the model says "downloadable" but won't start, restart Chrome and try again.</li>
+    </ul>
+  </details>
+
+  <div class="footer">
+    <strong>Runs entirely on Gemini Nano.</strong><br>
+    No API keys. No request leaves your browser.
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
