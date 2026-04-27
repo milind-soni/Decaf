@@ -2,7 +2,7 @@
 
 > Take the boil out of comment threads.
 
-Decaf is a Chrome extension that runs on **Gemini Nano in your browser** and rewrites webpages live to whatever tone you ask for. No API keys. No backend. No request leaves your machine.
+Decaf is a Chrome extension that runs on [**Gemini Nano in your browser via Chrome's Prompt API**](https://developer.chrome.com/docs/ai/prompt-api) and rewrites webpages live to whatever tone you ask for. No API keys. No backend. No request leaves your machine.
 
 You open Hacker News. You click the floating cup. You type "make every comment polite while keeping the facts." Decaf streams the rewrite into each comment, one at a time, like watching the internet learn manners in real time.
 
@@ -46,19 +46,52 @@ A polite-pro-X comment is still pro-X. A dissent stays a dissent. We never softe
 
 ## Setup
 
-You need **Chrome 138 or later**, plus enough machine to run Gemini Nano on-device:
-- ~22 GB free disk
-- 4 GB VRAM
-- 16 GB RAM
+This is a one-time setup. Roughly:
 
-Install the extension:
+> **Update Chrome → flip two flags → download the model → load the extension.**
 
-1. Clone this repo.
+### 0. Hardware
+
+Gemini Nano runs entirely on your machine, so it asks a lot of it:
+
+- **Chrome 138 or later** (`chrome://settings/help` → updates auto-install).
+- **~22 GB free disk** (the model + Chrome's headroom for two-copy updates).
+- **4 GB VRAM** and **16 GB RAM**.
+- **macOS 13+, Windows 10/11, Linux, or Chromebook Plus.** (No iOS / Android / Safari / Firefox — Chrome desktop only.)
+
+### 1. Enable the two Chrome flags
+
+These ship disabled on most stable builds. Decaf cannot enable them for you — they're protected `chrome://flags` toggles.
+
+1. Open `chrome://flags/#optimization-guide-on-device-model` → set to **Enabled BypassPerfRequirement**.
+2. Open `chrome://flags/#prompt-api-for-gemini-nano` → set to **Enabled**.
+3. Click the **Relaunch** button at the bottom of the flags page.
+
+### 2. Download Gemini Nano (~4 GB)
+
+Two ways — Decaf can do this for you, or you can do it manually.
+
+**Easy path:** install Decaf (next step), click the toolbar icon, click **Download Gemini Nano**. Watch the progress bar. Done.
+
+**Manual path:** open `chrome://components`, find **"Optimization Guide On Device Model"**, click **"Check for update"**. The version will go from `0.0.0.0` to a real number when the download finishes.
+
+If anything looks stuck, `chrome://on-device-internals` is the diagnostic page — it shows the current model status, version, and any errors.
+
+### 3. Install Decaf
+
+1. Clone this repo: `git clone https://github.com/milind-soni/Decaf.git`
 2. Open `chrome://extensions`.
 3. Toggle **Developer mode** (top right).
-4. Click **Load unpacked** → pick the `decaf` folder.
-5. Click the Decaf icon in the toolbar. If Nano isn't downloaded, click **Download Gemini Nano**. It's ~4 GB, one time.
-6. Visit Hacker News. A floating coffee cup appears bottom-right.
+4. Click **Load unpacked** → pick the cloned `Decaf` folder.
+5. Pin the Decaf icon to the toolbar (puzzle-piece menu → Decaf → pin).
+
+### 4. Verify
+
+Click the Decaf icon. If you see a green **"✓ Decaf is ready"**, you're done. If not, the popup tells you exactly what state Nano is in (`downloadable`, `downloading`, `unavailable`, etc.) plus a troubleshoot panel with these same steps.
+
+### 5. Try it
+
+Visit Hacker News. A floating coffee cup appears bottom-right. Click it → type "make every comment polite" → hit Enter. Watch.
 
 ## Use
 

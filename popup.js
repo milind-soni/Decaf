@@ -135,6 +135,14 @@ async function startModelDownload() {
 
 setupButton.addEventListener("click", startModelDownload);
 
+// Open the Chrome Prompt API doc when the inline link is clicked.
+// We use chrome.tabs.create rather than a plain href because Chrome
+// extension popups disallow navigation in the popup chrome itself.
+document.getElementById("prompt-api-link")?.addEventListener("click", (clickEvent) => {
+  clickEvent.preventDefault();
+  chrome.tabs.create({ url: "https://developer.chrome.com/docs/ai/prompt-api" });
+});
+
 // Forward live download progress events from the background worker
 // so a download started from a chat run also updates this popup if
 // the user happens to be looking at it.

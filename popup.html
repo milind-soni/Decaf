@@ -152,12 +152,16 @@
 
   <details class="troubleshoot" id="troubleshoot" style="display: none;">
     <summary>Trouble setting up?</summary>
-    <ul>
-      <li>Decaf needs <strong>Chrome 138 or later</strong>.</li>
-      <li>Visit <strong>chrome://on-device-internals</strong> to see model status.</li>
-      <li>You need <strong>~22 GB free disk</strong>, <strong>4 GB VRAM</strong>, and <strong>16 GB RAM</strong> for Gemini Nano.</li>
-      <li>If the model says "downloadable" but won't start, restart Chrome and try again.</li>
-    </ul>
+    <ol>
+      <li>Update to <strong>Chrome 138 or later</strong> (<strong>chrome://settings/help</strong>).</li>
+      <li>Enable <strong>chrome://flags/#optimization-guide-on-device-model</strong> → "Enabled BypassPerfRequirement".</li>
+      <li>Enable <strong>chrome://flags/#prompt-api-for-gemini-nano</strong> → "Enabled".</li>
+      <li>Relaunch Chrome (button appears at the bottom of the flags page).</li>
+      <li>Optionally force the download: <strong>chrome://components</strong> → "Optimization Guide On Device Model" → "Check for update".</li>
+      <li>Diagnose anything stuck at <strong>chrome://on-device-internals</strong>.</li>
+      <li>Hardware floor: ~22 GB free disk, 4 GB VRAM, 16 GB RAM.</li>
+    </ol>
+    <p style="margin-top: 8px; font-size: 11px; color: #7a6957;">Decaf uses Chrome's <a href="#" id="prompt-api-link" style="color: #d4906b;">Prompt API</a>.</p>
   </details>
 
   <div class="footer">
